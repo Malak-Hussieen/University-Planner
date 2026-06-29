@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-void: 13 15 20;
+    --color-surface: 19 22 30;
+    --color-elevated: 26 29 39;
+    --color-hover: 33 37 58;
+    --color-neon: 99 102 241;
+    --color-neon-soft: 129 140 248;
+    --color-ink-bright: 248 250 252;
+    --color-ink-base: 203 213 225;
+    --color-ink-muted: 100 116 139;
+    --color-ink-ghost: 71 85 105;
+    --color-edge: 30 35 50;
+    --color-priority-low: 100 116 139;
+    --color-priority-medium: 59 130 246;
+    --color-priority-high: 249 115 22;
+    --color-priority-urgent: 239 68 68;
+    --color-status-done: 34 197 94;
+    --skeleton-base: 26 29 39;
+    --skeleton-shine: 33 37 58;
+  }
+
+  [data-theme="ocean"] { --color-neon: 14 165 233; --color-neon-soft: 56 189 248; }
+  [data-theme="rose"] { --color-neon: 244 63 94; --color-neon-soft: 251 113 133; }
+
+  .light {
+    --color-void: 241 245 249;
+    --color-surface: 255 255 255;
+    --color-elevated: 248 250 252;
+    --color-ink-bright: 15 23 42;
+    --color-ink-base: 30 41 59;
+    --color-ink-muted: 100 116 139;
+    --color-edge: 226 232 240;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-y: scroll; -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: rgb(var(--color-void));
+    color: rgb(var(--color-ink-base));
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    color: rgb(var(--color-ink-bright));
+    font-weight: 600;
+  }
+  :focus-visible { outline: 2px solid rgb(var(--color-neon)); outline-offset: 2px; border-radius: 4px; }
+  :focus:not(:focus-visible) { outline: none; }
+  ::selection { background: rgb(var(--color-neon) / 0.25); color: rgb(var(--color-ink-bright)); }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--color-neon) / 0.3); border-radius: 9999px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card-glass {
+    background: rgb(var(--color-surface));
+    border: 1px solid rgb(var(--color-neon) / 0.12);
+    border-radius: 12px;
+    transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+  .card-glass:hover {
+    border-color: rgb(var(--color-neon) / 0.45);
+    box-shadow: 0 0 20px rgb(var(--color-neon) / 0.1), 0 4px 16px rgba(0,0,0,0.4);
+    background: rgb(var(--color-elevated));
+  }
+  .card-elevated {
+    background: rgb(var(--color-elevated));
+    border: 1px solid rgb(var(--color-neon) / 0.15);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgb(var(--color-neon) / 0.08);
+  }
+  .skeleton {
+    background: linear-gradient(90deg,
+      rgb(var(--skeleton-base)) 25%,
+      rgb(var(--skeleton-shine)) 50%,
+      rgb(var(--skeleton-base)) 75%);
+    background-size: 800px 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: 6px;
+  }
+  .label-eyebrow {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--color-ink-muted));
+  }
+  .page-container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .data-mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+  .no-select { user-select: none; -webkit-user-select: none; }
+  .text-neon-gradient {
+    background: linear-gradient(135deg, rgb(var(--color-neon-soft)), rgb(var(--color-neon)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .truncate-1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
